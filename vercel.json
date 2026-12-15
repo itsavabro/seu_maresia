@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build && ([ -n \"$VERCEL\" ] && rm -f public/index.php || true)",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.8.0",
+      "maxDuration": 60
+    },
+    "api/daily-close.mjs": {
+      "experimentalTriggers": [
+        { "type": "schedule/v1beta" }
+      ]
+    }
+  },
+  "schedules": {
+    "daily-close": {
+      "schedule": "0 6 * * *",
+      "timezone": "America/Sao_Paulo",
+      "function": "api/daily-close"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!build/|images/|vendor/|favicon\\.ico|robots\\.txt).*)",
+      "destination": "/api/index.php"
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "LOG_CHANNEL": "stderr",
+    "SESSION_DRIVER": "database",
+    "CACHE_STORE": "database",
+    "APP_CONFIG_CACHE": "/tmp/storage/bootstrap/config.php",
+    "APP_EVENTS_CACHE": "/tmp/storage/bootstrap/events.php",
+    "APP_PACKAGES_CACHE": "/tmp/storage/bootstrap/packages.php",
+    "APP_ROUTES_CACHE": "/tmp/storage/bootstrap/routes.php",
+    "APP_SERVICES_CACHE": "/tmp/storage/bootstrap/services.php",
+    "VIEW_COMPILED_PATH": "/tmp/storage/framework/views"
+  }
+}

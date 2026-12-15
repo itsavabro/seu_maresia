@@ -1,0 +1,15 @@
+/vendor
+/node_modules
+/docker
+/tests
+/storage/*.key
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
+.env
+.env.*
+!.env.example
+docker-compose.yml
+Dockerfile
+phpunit.xml
